@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CargoFlow Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000;
+      font-family: Arial, sans-serif;
+    }
+    #portal-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      overflow: auto;
+      z-index: 1;
+    }
+    #fs-btn {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      padding: 24px 48px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #ffffff;
+      background-color: #0056b3;
+      border: 4px solid #ffffff;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+    }
+    #fs-btn:focus, #fs-btn:hover {
+      background-color: #007bff;
+      outline: none;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <button id="fs-btn" autofocus onclick="goFullScreen()">ENTER FULL SCREEN</button>
+
+  <iframe 
+    id="portal-frame" 
+    src="https://services.customs.gov.lk/cargoflow/paperless/cbhq1" 
+    allow="fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    const btn = document.getElementById('fs-btn');
+
+    function goFullScreen() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+      btn.style.display = 'none';
+    }
+
+    // Re-show the button if the user exits full screen with the TV remote Back button
+    function handleFsChange() {
+      const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+      btn.style.display = isFull ? 'none' : 'block';
+      if (!isFull) btn.focus();
+    }
+
+    document.addEventListener('fullscreenchange', handleFsChange);
+    document.addEventListener('webkitfullscreenchange', handleFsChange);
+
+    // Also trigger full screen if OK / Enter is pressed on the TV remote
+    document.addEventListener('keydown', function(e) {
+      if ((e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23) && btn.style.display !== 'none') {
+        goFullScreen();
+      }
+    });
+  </script>
+
+</body>
+</html>
